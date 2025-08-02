@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QrCool</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.10.0/font/bootstrap-icons.min.css" rel="stylesheet">
+    <style>
+        body {
+            width: 350px;
+            min-height: 400px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        .container {
+            padding: 20px;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 25px;
+            color: white;
+        }
+        
+        .header h4 {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        
+        .header p {
+            opacity: 0.9;
+            font-size: 0.9em;
+            margin: 0;
+        }
+        
+        .card {
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.95);
+        }
+        
+        .form-control, .btn {
+            border-radius: 10px;
+        }
+        
+        .form-control {
+            border: 2px solid #e9ecef;
+            transition: all 0.3s ease;
+        }
+        
+        .form-control:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            border: none;
+            font-weight: 600;
+            padding: 12px;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+        
+        .btn-outline-secondary {
+            border-radius: 10px;
+            border-color: #6c757d;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-outline-secondary:hover {
+            transform: translateY(-1px);
+        }
+        
+        #qrResult {
+            text-align: center;
+            padding: 20px;
+            min-height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+        }
+        
+        #qrCode {
+            max-width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+        
+        .quick-actions {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        
+        .quick-btn {
+            flex: 1;
+            padding: 8px;
+            font-size: 0.85em;
+            border-radius: 8px;
+        }
+        
+        .loading {
+            color: #667eea;
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .empty-state {
+            color: #6c757d;
+            text-align: center;
+        }
+        
+        .empty-state i {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            opacity: 0.5;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h4> QRCool</h4>
+            <p>Converta texto ou links em QR Code</p>
+        </div>
+        
+        <div class="card">
+            <div class="card-body">
+                <div class="quick-actions">
+                    <button class="btn btn-outline-secondary quick-btn" id="getCurrentUrl">
+                        <i class="bi bi-link-45deg"></i> URL Atual
+                    </button>
+                    <button class="btn btn-outline-secondary quick-btn" id="getSelectedText">
+                        <i class="bi bi-text-paragraph"></i> Texto Selecionado
+                    </button>
+                </div>
+                
+                <div class="mb-3">
+                    <textarea 
+                        class="form-control" 
+                        id="textInput" 
+                        rows="3" 
+                        placeholder="Digite um texto, URL ou cole algo aqui..."
+                    ></textarea>
+                </div>
+                
+                <button class="btn btn-primary w-100 mb-3" id="generateQR">
+                    <i class="bi bi-qr-code-scan"></i> Gerar QR Code
+                </button>
+                
+                <div id="qrResult">
+                    <div class="empty-state">
+                        <i class="bi bi-qr-code"></i>
+                        <p class="mb-0">Seu QR Code aparecerá aqui</p>
+                    </div>
+                </div>
+                
+                <div id="qrActions" class="d-none">
+                    <div class="d-flex gap-2">
+                        <button class="btn btn-outline-primary flex-fill" id="downloadQR">
+                            <i class="bi bi-download"></i> Baixar
+                        </button>
+                        <button class="btn btn-outline-secondary flex-fill" id="copyQR">
+                            <i class="bi bi-clipboard"></i> Copiar
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    <script src="qr-generator.js"></script>
+    <script src="popup.js"></script>
+</body>
+</html>
